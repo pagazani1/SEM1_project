@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Online MCQ Test Platform</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+  
+  <div class="main-wrapper d-flex align-items-center justify-content-center">
+    <div class="container">
+      
+      <div id="start-screen" class="card shadow-lg border-0">
+        <div class="card-body p-5">
+          <div class="text-center mb-4">
+            <h1 class="fw-bold text-primary">Knowledge Check</h1>
+            <p class="text-muted">Test your skills with our randomized quiz</p>
+          </div>
+
+          <div class="alert alert-light border-start border-4 border-primary shadow-sm" role="alert">
+            <h5 class="alert-heading"><i class="bi bi-info-circle-fill me-2"></i>Instructions</h5>
+            <ul class="mb-0 ps-3 small text-secondary">
+              <li>You will face <strong>15 random questions</strong> from our pool.</li>
+              <li>Select the best answer for each question.</li>
+              <li>Use the <strong>Next</strong> and <strong>Previous</strong> buttons to navigate.</li>
+              <li>The test will auto-submit if the timer runs out.</li>
+            </ul>
+          </div>
+
+          <div class="row g-3 mt-3 align-items-end">
+            <div class="col-md-6">
+              <label for="enable-timer" class="form-label fw-medium">Timer Settings</label>
+              <select id="enable-timer" class="form-select">
+                <option value="true" selected>Enable Timer</option>
+                <option value="false">Disable Timer</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label for="time-minutes" class="form-label fw-medium">Duration (Minutes)</label>
+              <input id="time-minutes" type="number" class="form-control" min="1" max="60" value="20">
+            </div>
+          </div>
+
+          <div class="d-grid mt-5">
+            <button id="start-btn" class="btn btn-primary btn-lg rounded-pill shadow-sm">
+              Start Quiz <i class="bi bi-arrow-right-short"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="quiz-screen" class="card shadow-lg border-0 d-none">
+        <div class="card-header bg-white border-0 pt-4 px-4 pb-0">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2" id="q-number">Q1 of 15</span>
+            <div class="timer-badge" id="timer-container">
+              <i class="bi bi-stopwatch"></i> <span id="timer-display">20:00</span>
+            </div>
+          </div>
+          <div class="progress" style="height: 6px;">
+            <div id="progress-bar" class="progress-bar bg-primary" role="progressbar" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="card-body p-4 p-md-5">
+          <h4 id="question-text" class="mb-4 fw-semibold text-dark"></h4>
+          
+          <form id="options-form" aria-label="Options">
+            <div id="options-container" class="d-grid gap-3"></div>
+          </form>
+        </div>
+
+        <div class="card-footer bg-white border-0 pb-4 px-4 pt-0 d-flex justify-content-between">
+          <button id="prev-btn" class="btn btn-outline-secondary px-4 rounded-pill">Previous</button>
+          <div>
+            <button id="next-btn" class="btn btn-primary px-4 rounded-pill me-2">Next</button>
+            <button id="submit-btn" class="btn btn-success px-4 rounded-pill d-none">Finish</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="result-screen" class="card shadow-lg border-0 d-none">
+        <div class="card-body p-5 text-center">
+          <h2 class="mb-4">Quiz Completed!</h2>
+          
+          <div class="row justify-content-center mb-4">
+            <div class="col-md-8">
+              <div class="p-4 bg-light rounded-4 border">
+                <div id="result-summary" class="d-flex justify-content-around text-center"></div>
+              </div>
+            </div>
+          </div>
+
+          <h5 class="text-start mb-3">Detailed Analysis</h5>
+          <div id="detailed-results" class="text-start mb-4 results-scroll-area"></div>
+
+          <div class="d-flex gap-3 justify-content-center">
+            <button id="retake-btn" class="btn btn-primary rounded-pill px-4">
+              <i class="bi bi-arrow-repeat"></i> Retake
+            </button>
+            <button id="start-over-btn" class="btn btn-outline-dark rounded-pill px-4">
+              Home
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
